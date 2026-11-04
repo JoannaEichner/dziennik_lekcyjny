@@ -98,3 +98,10 @@ nav .nav-link:hover {
     text-decoration: underline;
 }
 
+.success {
+    color: green;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+
