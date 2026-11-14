@@ -3,6 +3,12 @@
 @section('content')
 
     <h2>Dodawanie oceny</h2>
+    
+    @if (session('success'))
+        <p class="success">
+            {{ session('success') }}
+        </p>
+    @endif
 
     <p>Formularz demonstrujący do wystawiania ocen</p>
 
@@ -10,19 +16,38 @@
         @csrf
 
         <div>
-            <label for="subject">Przedmiot:</label>
-            <select id="subject" name="subject">
-                <option value="">-- Wybierz przedmiot --</option>
-                
+            <label for="student_id">Uczeń:</label>
+
+            <select name="student_id" id="student_id" required>
+                <option value="">Wybierz ucznia</option>
+
+                @foreach ($students as $student)
+                    <option value="{{ $student->id }}"
+                        @selected(old('student_id') == $student->id)>
+                        {{ $student->name }}
+                    </option>
+                @endforeach
+            </select>
+
+            @error('student_id')
+                <p class="error">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <div>
+            <label for="subject_id">Przedmiot:</label>
+            <select name="subject_id" id="subject_id" required>
+                <option value="">Wybierz przedmiot</option>
+
                 @foreach ($subjects as $subject)
-                    <option value="{{ $subject->name }}"
-                        @selected(old('subject') == $subject->name)>
+                    <option value="{{ $subject->id }}"
+                        @selected(old('subject_id') == $subject->id)>
                         {{ $subject->name }}
                     </option>
                 @endforeach
             </select>
 
-            @error('subject')
+            @error('subject_id')
                 <p class="error">{{ $message }}</p>
             @enderror
         </div>

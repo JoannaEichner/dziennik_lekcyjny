@@ -33,6 +33,7 @@ Route::put('/users/{user}', [UserController::class, 'update'])
     ->middleware(['auth', 'role:admin']);
 
 Route::get('/grades',[GradeController::class, 'index'])
+    ->name('grades.index')
     ->middleware('auth');
 
 Route::get('/grades/create', [GradeController::class, 'create'])
@@ -42,6 +43,14 @@ Route::get('/grades/create', [GradeController::class, 'create'])
 Route::post('/grades', [GradeController::class, 'store'])
     ->name('grades.store')
     ->middleware(['auth', 'role:teacher,admin']);
+
+Route::get('/grades/{grade}/edit', [GradeController::class, 'edit'])
+    ->middleware(['auth', 'role:teacher,admin'])
+    ->name('grades.edit');
+
+Route::put('/grades/{grade}', [GradeController::class, 'update'])
+    ->middleware(['auth', 'role:teacher,admin'])
+    ->name('grades.update');
 
 Route::delete('/users/{user}', [UserController::class, 'destroy'])
     ->name('users.destroy')

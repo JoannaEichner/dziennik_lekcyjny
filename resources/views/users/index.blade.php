@@ -6,6 +6,12 @@
 
     <h2>Lista użytkowników</h2>
 
+    <p>
+        <a href="{{ route('users.create') }}" class="btn">
+            Dodaj użytkownika
+        </a>
+    </p>
+
     @if (session('success'))
         <p class="success">
             {{ session('success') }}

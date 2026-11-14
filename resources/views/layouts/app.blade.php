@@ -19,6 +19,13 @@
                 @endif
             @endauth
             @auth
+                @if (Auth::user()->role === 'admin')
+                    <a href="{{ route('users.index') }}">
+                        Użytkownicy
+                    </a>
+                @endif
+            @endauth
+            @auth
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="nav-link">Wyloguj się</button>

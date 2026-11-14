@@ -2,33 +2,33 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\View\View;
-use Illuminate\Http\Request;
+use App\Models\Grade;
+use App\Models\GradeHistory;
 use App\Models\Subject;
+use App\Models\User;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\View\View;
 
 class GradeController extends Controller
 {
     public function index(): View
     {
-        $grades = [
-            [
-                'subject' => 'Matematyka',
-                'grade' => 5,
-                'description' => 'Sprawdzian'
-            ],
-            [
-                'subject' => 'Język polski',
-                'grade' => 4,
-                'description' => 'Kartkówka'
-            ],
-            [
-                'subject' => 'Informatyka',
-                'grade' => 6,
-                'description' => 'Projekt'
-            ],
-        ];
+        $user = auth()->user();
+
+        $query = Grade::with(['student', 'teacher', 'subject']);
+
+        if ($user->role === 'student') {
+            $query->where('student_id', $user->id);
+        }
+
+        $grades = $query
+            ->orderBy('created_at', 'desc')
+            ->get();
+
         return view('grades.index', [
-            'grades' => $grades
+            'grades' => $grades,
         ]);
     }
     
@@ -36,20 +36,80 @@ class GradeController extends Controller
     {
         $subjects = Subject::orderBy('name')->get();
 
-        return view('grades.create',[
+        $students = User::where('role', 'student')
+            ->orderBy('name')
+            ->get();
+
+        return view('grades.create', [
             'subjects' => $subjects,
+            'students' => $students,
         ]);
     }
 
-    public function store(Request $request)
+    public function edit(Grade $grade): View
+    {
+        return view('grades.edit', [
+            'grade' => $grade,
+        ]);
+    }
+
+    public function update(Request $request, Grade $grade): RedirectResponse
+    {
+        $validated = $request->validate([
+            'grade' => [
+                'required',
+                'numeric',
+                'in:1,2,2.5,3,3.5,4,4.5,5,5.5,6',
+            ],
+        ]);
+
+        $oldGrade = $grade->grade;
+        $newGrade = $validated['grade'];
+
+        if ($oldGrade != $newGrade) {
+            DB::transaction(function () use ($grade, $oldGrade, $newGrade, $request) {
+                $grade->update([
+                    'grade' => $newGrade,
+                ]);
+
+                GradeHistory::create([
+                    'grade_id' => $grade->id,
+                    'changed_by' => $request->user()->id,
+                    'old_grade' => $oldGrade,
+                    'new_grade' => $newGrade,
+                ]);
+            });
+        }
+
+        return redirect()
+            ->route('grades.index')
+            ->with('success', 'Ocena została zaktualizowana.');
+    }
+
+
+    public function store(Request $request): RedirectResponse
     {
         //Walidacja danych przesłanych z formularza
+        
         $validated = $request->validate([
-            'subject' => ['required', 'in:Matematyka,Język polski,Informatyka'],
-            'grade' => ['required', 'integer', 'between:1,6'],
+            'student_id' => [
+                'required',
+                'integer',
+                'exists:users,id,role,student',
+            ],
+            'subject_id' => [
+                'required',
+                'integer',
+                'exists:subjects,id',
+            ],
+            'grade' => [
+                'required',
+                'numeric',
+                'in:1,2,2.5,3,3.5,4,4.5,5,5.5,6',
+            ],
             'grade_type' => [
                 'required',
-                'in:sprawdzian,kartkowka,odpowiedz,praca_domowa,aktywnosc,projekt'
+                'in:sprawdzian,kartkowka,odpowiedz,praca_domowa,aktywnosc,projekt',
             ],
         ]);
 
@@ -65,11 +125,17 @@ class GradeController extends Controller
 
         $weight = $weights[$validated['grade_type']];
 
-        return response()->json([
-            'subject' => $validated['subject'],
+        Grade::create([
+            'student_id' => $validated['student_id'],
+            'teacher_id' => $request->user()->id,
+            'subject_id' => $validated['subject_id'],
             'grade' => $validated['grade'],
             'grade_type' => $validated['grade_type'],
             'weight' => $weight,
         ]);
+
+        return redirect()
+            ->route('grades.create')
+            ->with('success', 'Ocena została dodana.');
     }
 }
