@@ -9,16 +9,21 @@
         @method('PUT')
 
         <div>
-            <label for="name">Imię i nazwisko:</label>
-            <input
-                type="text"
-                id="name"
-                name="name"
-                value="{{ old('name', $user->name) }}"
-                required
-            >
+            <label for="first_name">Imię:</label>
+            <input type="text" name="first_name" id="first_name"
+                value="{{ old('first_name', $user->first_name) }}" required>
 
-            @error('name')
+            @error('first_name')
+                <p class="error">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <div>
+            <label for="last_name">Nazwisko:</label>
+            <input type="text" name="last_name" id="last_name"
+                value="{{ old('last_name', $user->last_name) }}" required>
+
+            @error('last_name')
                 <p class="error">{{ $message }}</p>
             @enderror
         </div>

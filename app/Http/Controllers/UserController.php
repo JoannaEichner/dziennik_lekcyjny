@@ -37,20 +37,27 @@ class UserController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255', 'regex:/^[\p{L}\s-]+$/u',],
+            
+            'first_name' => ['required', 'string', 'max:100', 'regex:/^[\p{L}\s-]+$/u',],
+            'last_name' => ['required', 'string', 'max:100', 'regex:/^[\p{L}\s-]+$/u',],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
             'role' => ['required', 'in:student,teacher'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
-        ], [
-            'name.regex' => 'Imię i nazwisko może zawierać tylko litery, spacje i myślniki.',
+        ], [ 
+            'first_name.regex' => 'Imię może zawierać tylko litery, spacje i myślniki.',
+            'last_name.regex' => 'Nazwisko może zawierać tylko litery, spacje i myślniki.',
         ]);
 
-        User::create([
-            'name' => $validated['name'],
+        $user = User::create([
+            'first_name' => $validated['first_name'],
+            'last_name' => $validated['last_name'],
+            'name' => $validated['first_name'] . ' ' . $validated['last_name'],
             'email' => $validated['email'],
             'role' => $validated['role'],
             'password' => Hash::make($validated['password']),
         ]);
+
+        $user->sendEmailVerificationNotification();
 
         return redirect()
             ->route('users.index')
@@ -83,7 +90,8 @@ class UserController extends Controller
     public function update(Request $request, User $user): RedirectResponse
     {
         $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255', 'regex:/^[\p{L}\s-]+$/u',],
+            'first_name' => ['required', 'string', 'max:100', 'regex:/^[\p{L}\s-]+$/u',],
+            'last_name' => ['required', 'string', 'max:100', 'regex:/^[\p{L}\s-]+$/u',],
             'email' => [
                 'required',
                 'email',
@@ -92,7 +100,8 @@ class UserController extends Controller
             ],
             'role' => ['required', 'in:student,teacher,admin'],
         ], [
-            'name.regex' => 'Imię i nazwisko może zawierać tylko litery, spacje i myślniki.',
+            'first_name.regex' => 'Imię może zawierać tylko litery, spacje i myślniki.',
+            'last_name.regex' => 'Nazwisko może zawierać tylko litery, spacje i myślniki.',
         ]);
 
         if (
@@ -106,6 +115,9 @@ class UserController extends Controller
                 ])
                 ->withInput();
         }
+
+        $validated['name'] = $validated['first_name'] . ' ' . $validated['last_name'];
+
         $user->update($validated);
 
         return redirect()
