@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class GradeHistory extends Model
 {
@@ -19,5 +20,10 @@ class GradeHistory extends Model
             'old_grade' => 'decimal:1',
             'new_grade' => 'decimal:1',
         ];
+    }
+
+    public function changedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'changed_by');
     }
 }

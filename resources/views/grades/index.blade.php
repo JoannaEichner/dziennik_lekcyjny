@@ -18,9 +18,7 @@
                 <th>Waga</th>
                 <th>Wystawił(a)</th>
                 <th>Data wystawienia</th>
-                @if (in_array(auth()->user()->role, ['teacher', 'admin']))
-                    <th>Akcje</th>
-                @endif
+                <th>Akcje</th>
             </tr>
         </thead>
 
@@ -33,18 +31,19 @@
                     <td>{{ ucfirst($grade->grade_type) }}</td>
                     <td>{{ $grade->weight }}</td>
                     <td>{{ $grade->teacher->name }}</td>
-                    <td>{{ $grade->created_at->format('d.m.Y H:i') }}</td>
-                    @if (in_array(auth()->user()->role, ['teacher', 'admin']))
-                        <td>
+                    <td>{{ $grade->created_at->format('d.m.Y H:i') }}</td>             
+                    <td>
+                        <a href="{{ route('grades.history', $grade) }}">Historia</a>
+
+                        @if (in_array(auth()->user()->role, ['teacher', 'admin']))
+                            |
                             <a href="{{ route('grades.edit', $grade) }}">Edytuj</a>
-                        </td>
-                    @endif
+                        @endif
+                    </td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="{{ in_array(auth()->user()->role, ['teacher', 'admin']) ? 8 : 7 }}">
-                        Brak ocen do wyświetlenia.
-                    </td>
+                    <td colspan="8">Brak ocen do wyświetlenia.</td>
                 </tr>
             @endforelse
         </tbody>

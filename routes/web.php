@@ -52,6 +52,10 @@ Route::put('/grades/{grade}', [GradeController::class, 'update'])
     ->middleware(['auth', 'role:teacher,admin'])
     ->name('grades.update');
 
+Route::get('/grades/{grade}/history', [GradeController::class, 'history'])
+    ->middleware('auth')
+    ->name('grades.history');
+
 Route::delete('/users/{user}', [UserController::class, 'destroy'])
     ->name('users.destroy')
     ->middleware(['auth', 'role:admin']);

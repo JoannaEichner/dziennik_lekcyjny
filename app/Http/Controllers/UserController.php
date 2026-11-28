@@ -37,10 +37,12 @@ class UserController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
+            'name' => ['required', 'string', 'max:255', 'regex:/^[\p{L}\s-]+$/u',],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
             'role' => ['required', 'in:student,teacher'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ], [
+            'name.regex' => 'Imię i nazwisko może zawierać tylko litery, spacje i myślniki.',
         ]);
 
         User::create([
@@ -81,7 +83,7 @@ class UserController extends Controller
     public function update(Request $request, User $user): RedirectResponse
     {
         $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
+            'name' => ['required', 'string', 'max:255', 'regex:/^[\p{L}\s-]+$/u',],
             'email' => [
                 'required',
                 'email',
@@ -89,6 +91,8 @@ class UserController extends Controller
                 Rule::unique('users', 'email')->ignore($user->id),
             ],
             'role' => ['required', 'in:student,teacher,admin'],
+        ], [
+            'name.regex' => 'Imię i nazwisko może zawierać tylko litery, spacje i myślniki.',
         ]);
 
         if (

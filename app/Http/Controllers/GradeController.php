@@ -86,6 +86,27 @@ class GradeController extends Controller
             ->with('success', 'Ocena została zaktualizowana.');
     }
 
+    public function history(Grade $grade): View
+    {
+        $user = auth()->user();
+
+        if ($user->role === 'student' && $grade->student_id !== $user->id) {
+            abort(403);
+        }
+
+        $grade->load([
+            'student',
+            'subject',
+            'histories' => function ($query) {
+                $query->with('changedBy')
+                    ->orderBy('created_at', 'desc');
+            },
+        ]);
+
+        return view('grades.history', [
+            'grade' => $grade,
+        ]);
+    }
 
     public function store(Request $request): RedirectResponse
     {
