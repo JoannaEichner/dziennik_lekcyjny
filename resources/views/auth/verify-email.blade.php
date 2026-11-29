@@ -28,10 +28,4 @@
             Wyślij link aktywacyjny ponownie
         </button>
     </form>
-
-    <p>
-        Jeżeli testujesz aplikację lokalnie,
-        wiadomość znajdziesz w pliku
-        <strong>storage/logs/laravel.log</strong>.
-    </p>
 @endsection
