@@ -11,7 +11,15 @@
         <h1>Dziennik lekcyjny</h1>
 
         <nav>
-            <a href="/">Strona główna</a>
+            @auth
+                <a href="{{ route('dashboard.' . Auth::user()->role) }}">
+                    Mój panel
+                </a>
+            @else
+                <a href="{{ url('/') }}">
+                    Strona główna
+                </a>
+            @endauth
             <a href="/grades">Oceny</a>
             @auth
                 @if (in_array(Auth::user()->role, ['teacher', 'admin']))

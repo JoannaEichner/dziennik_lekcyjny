@@ -24,7 +24,12 @@ class AuthController extends Controller
         if (Auth::attempt($validated)) {
             $request->session()->regenerate();
 
-            return redirect('/');
+            return match (Auth::user()->role) {
+                'admin' => redirect()->route('dashboard.admin'),
+                'teacher' => redirect()->route('dashboard.teacher'),
+                'student' => redirect()->route('dashboard.student'),
+                default => abort(403),
+            };
         }
 
         return back()

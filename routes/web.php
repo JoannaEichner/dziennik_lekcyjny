@@ -10,6 +10,18 @@ use Illuminate\Http\Request;
 
 Route::get('/', [HomeController::class, 'index']);
 
+Route::view('/admin/dashboard', 'dashboard.admin')
+    ->name('dashboard.admin')
+    ->middleware(['auth', 'verified', 'role:admin']);
+
+Route::view('/teacher/dashboard', 'dashboard.teacher')
+    ->name('dashboard.teacher')
+    ->middleware(['auth', 'verified', 'role:teacher']);
+
+Route::view('/student/dashboard', 'dashboard.student')
+    ->name('dashboard.student')
+    ->middleware(['auth', 'verified', 'role:student']);
+
 Route::get('/users', [UserController::class, 'index'])
     ->name('users.index')
     ->middleware(['auth', 'verified', 'role:admin']);
