@@ -13,25 +13,41 @@ use Illuminate\View\View;
 
 class GradeController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $user = auth()->user();
+        $user = $request->user();
 
         $query = Grade::with(['student', 'teacher', 'subject']);
 
         if ($user->role === 'student') {
             $query->where('student_id', $user->id);
+        } elseif ($request->filled('student_id')) {
+            $query->where('student_id', $request->integer('student_id'));
+        }
+
+        if ($request->filled('subject_id')) {
+            $query->where('subject_id', $request->integer('subject_id'));
         }
 
         $grades = $query
             ->orderBy('created_at', 'desc')
-            ->paginate(15);
+            ->paginate(15)
+            ->withQueryString();
+
+        $students = User::where('role', 'student')
+            ->orderBy('last_name')
+            ->orderBy('first_name')
+            ->get();
+
+        $subjects = Subject::orderBy('name')->get();
 
         return view('grades.index', [
             'grades' => $grades,
+            'students' => $students,
+            'subjects' => $subjects,
         ]);
     }
-    
+        
     public function create(): View
     {
         $subjects = Subject::orderBy('name')->get();
