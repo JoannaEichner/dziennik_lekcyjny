@@ -39,7 +39,22 @@
                     <td>{{ $user->id }}</td>
                     <td>{{ $user->name }}</td>
                     <td>{{ $user->email }}</td>
-                    <td>{{ $user->role }}</td> 
+                    
+                    <td>
+                        @switch($user->role)
+                            @case('admin')
+                                Administrator
+                                @break
+
+                            @case('teacher')
+                                Nauczyciel
+                                @break
+
+                            @case('student')
+                                Uczeń
+                                @break
+                        @endswitch
+                    </td>
                     <td>
                         <a href="{{ route('users.show', $user) }}">
                             Szczegóły

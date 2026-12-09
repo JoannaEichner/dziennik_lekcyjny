@@ -4,9 +4,9 @@
 
 @section('content')
 
-    <h2>Didaj nowego użytkownika</h2>
+    <h2>Dodaj nowego użytkownika</h2>
 
-    <form method="POST" action="{{  route('users.store')}}">
+    <form method="POST" action="{{  route('users.store')}}" novalidate>
         @csrf
 
         <div>

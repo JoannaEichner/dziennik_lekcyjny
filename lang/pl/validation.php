@@ -205,5 +205,7 @@ return [
         'subject_id' => 'przedmiot',
         'grade' => 'ocena',
         'grade_type' => 'rodzaj oceny',
+        'first_name' => 'imię',
+        'last_name' => 'nazwisko',
     ],
 ];

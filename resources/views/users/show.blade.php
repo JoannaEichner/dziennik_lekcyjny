@@ -18,7 +18,20 @@
     </p>
 
     <p>
-        <strong>Rola:</strong> {{ $user->role }}
+        <strong>Rola:</strong> 
+            @switch($user->role)
+                @case('admin')
+                    Administrator
+                    @break
+
+                @case('teacher')
+                    Nauczyciel
+                    @break
+
+                @case('student')
+                    Uczeń
+                    @break
+            @endswitch
     </p>
 
     <p>
@@ -26,7 +39,15 @@
         {{ $user->created_at->format('d.m.Y H:i') }}
     </p>
 
-    <a href="{{ route('users.index') }}">
-        Wróć do listy użytkowników
-    </a>
+    <p>
+        <a href="{{ route('users.edit', $user) }}" class="btn">
+            Edytuj użytkownika
+        </a>
+    </p>
+
+    <p>
+        <a href="{{ route('users.index') }}">
+            Wróć do listy użytkowników
+        </a>
+    </p>
 @endsection

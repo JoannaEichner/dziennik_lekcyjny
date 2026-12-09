@@ -58,7 +58,7 @@ table {
 }
 
 th, td {
-    padding: 12px;
+    padding: 10px 12px;
     text-align: left;
     border: 1px solid #e2e8f0;
 }
@@ -118,3 +118,11 @@ nav .nav-link:hover {
     background-color: #1d4ed8;
 }
 
+nav {
+    display: flex;
+    align-items: center;
+}
+
+nav form {
+    margin-left: auto;
+}
