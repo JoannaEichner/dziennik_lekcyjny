@@ -48,6 +48,23 @@
             @endforelse
         </tbody>
     </table>
+    @if ($grades->hasPages())
+        <div class="pagination">
+            @if ($grades->onFirstPage())
+                <span>« Poprzednia</span>
+            @else
+                <a href="{{ $grades->previousPageUrl() }}">« Poprzednia</a>
+            @endif
+
+            <span>Strona {{ $grades->currentPage() }} z {{ $grades->lastPage() }}</span>
+
+            @if ($grades->hasMorePages())
+                <a href="{{ $grades->nextPageUrl() }}">Następna »</a>
+            @else
+                <span>Następna »</span>
+            @endif
+        </div>
+    @endif
     <p>
         <a href="/">Powrót do strony głównej</a>
     </p>

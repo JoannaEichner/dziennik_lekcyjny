@@ -17,6 +17,17 @@ class SubjectSeeder extends Seeder
             'Matematyka',
             'Język polski',
             'Informatyka',
+            'Język angielski',
+            'Język niemiecki',
+            'Historia',
+            'Geografia',
+            'Biologia',
+            'Chemia',
+            'Fizyka',
+            'Wychowanie fizyczne',
+            'Plastyka',
+            'Muzyka',
+            'Edukacja dla bezpieczeństwa',
         ];
 
         foreach ($subjects as $name) {

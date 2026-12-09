@@ -25,7 +25,7 @@ class GradeController extends Controller
 
         $grades = $query
             ->orderBy('created_at', 'desc')
-            ->get();
+            ->paginate(15);
 
         return view('grades.index', [
             'grades' => $grades,

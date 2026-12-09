@@ -10,7 +10,7 @@
         </p>
     @endif
 
-    <p>Formularz demonstrujący do wystawiania ocen</p>
+    <p>Wybierz ucznia, przedmiot oraz ocenę, którą chcesz wystawić.</p>
 
     <form action="{{ route('grades.store') }}" method="POST">
         @csrf

@@ -52,7 +52,7 @@ Route::delete('/users/{user}', [UserController::class, 'destroy'])
 
 Route::get('/grades', [GradeController::class, 'index'])
     ->name('grades.index')
-    ->middleware(['auth', 'verified', 'verified']);
+    ->middleware(['auth', 'verified']);
 
 Route::get('/grades/create', [GradeController::class, 'create'])
     ->name('grades.create')
